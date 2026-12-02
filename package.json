@@ -1,53 +1,52 @@
 {
   "name": "assistente-juridico",
   "version": "1.0.0",
-  "description": "Assistente Jurídico IA — App Desktop",
-  "main": "main.js",
-  "scripts": {
-    "start": "electron .",
-    "build:win": "electron-builder --win",
-    "build:mac": "electron-builder --mac",
-    "build:linux": "electron-builder --linux",
-    "build:all": "electron-builder -mwl"
-  },
-  "dependencies": {},
+  "description": "assistente-juridico-electron",
+  "author": "Maikon",
+  "private": true,
+  "main": "electron/main.cjs",
+  "portaDoPrograma": 7868,
   "devDependencies": {
-    "electron": "^31.0.0",
-    "electron-builder": "^24.13.0"
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
   },
   "build": {
-    "appId": "br.com.assistentejuridico",
-    "productName": "Assistente Jurídico IA",
+    "appId": "com.maikonadvogadomgalt.assistentejuridicoelectron.pc",
+    "productName": "assistente-juridico-electron",
+    "executableName": "assistente-juridico-electron",
     "directories": {
-      "buildResources": "build",
-      "output": "dist-electron"
+      "output": "release"
     },
+    "asar": false,
     "files": [
-      "main.js",
-      "preload.js",
-      "app/**/*"
+      "**/*",
+      "!android/**",
+      "!.github/**",
+      "!release/**",
+      "!exe/**",
+      "!node_modules/.cache/**",
+      "!*.zip",
+      "!.sk/**",
+      "!apk.config.json"
     ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
-      "icon": "app/icon.svg"
-    },
-    "mac": {
-      "target": "dmg",
-      "icon": "app/icon.svg",
-      "category": "public.app-category.productivity"
-    },
-    "linux": {
-      "target": ["AppImage", "deb"],
-      "icon": "app/icon.svg",
-      "category": "Office"
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icons/icon-512.png"
     },
     "nsis": {
-      "oneClick": false,
+      "oneClick": true,
       "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
-      "installerIcon": "app/icon.svg",
-      "uninstallerIcon": "app/icon.svg",
-      "installerHeader": "app/icon.svg"
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "assistente-juridico-electron",
+      "artifactName": "assistente-juridico-electron-Instalar.exe"
+    },
+    "portable": {
+      "artifactName": "assistente-juridico-electron-sem-instalar.exe"
     }
-  }
+  },
+  "dependencies": {}
 }
