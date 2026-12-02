@@ -1,0 +1,24 @@
+{
+  "titulo": "assistente-juridico-electron",
+  "arquivo": "index.html",
+  "itens": [
+    {
+      "path": "app/auditoria.html",
+      "nome": "Multi-Projetos PWA — Maikon Caldeira",
+      "desc": "",
+      "on": false,
+      "icone": "app/icons/icon-192.png"
+    },
+    {
+      "path": "app/index.html",
+      "nome": "Assistente IA Jurídico",
+      "desc": "app/auditoria.html",
+      "on": true,
+      "icone": "app/icons/icon.svg"
+    }
+  ],
+  "sub": "",
+  "logo": "",
+  "tema": "dourado",
+  "links": []
+}
